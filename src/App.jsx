@@ -1,15 +1,14 @@
 import "./App.css";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import Main from "./components/Main";
+import { BrowserRouter, Routes, Route } from "react-router";
+import Home from "./pages/Home";
+import Register from "./pages/Register";
 
 function App() {
 	return (
-		<div className="flex flex-col min-h-screen">
-			<Header />
-			<Main />
-			<Footer />
-		</div>
+		<Routes>
+			<Route path="/" element={<Home />} />
+			<Route path="/register" element={<Register />} />
+		</Routes>
 	);
 }
 
