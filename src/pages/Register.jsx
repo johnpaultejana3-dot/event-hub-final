@@ -23,15 +23,34 @@ const Register = () => {
 	};
 
 	const handleSubmit = async () => {
-		const { data, error } = await supabase.auth.signUp({
-			email: formData.email,
-			password: formData.password,
-		});
+		try {
+			const { data: signupData, signupError } = await supabase.auth.signUp({
+				email: formData.email,
+				password: formData.password,
+			});
 
-		if (error) alert(error);
+			if (signupError) throw signupError;
+			console.log(signupData);
 
-		if (data) {
-			console.log(data);
+			if (signupData) {
+				const { data: profileData, profileError } = await supabase
+					.from("profiles")
+					.insert({
+						id: signupData.user.id,
+						firstname: formData.firstname,
+						lastname: formData.lastname,
+						email: formData.email,
+					})
+					.select();
+
+				if (profileError) throw profileError;
+
+				if (profileData) {
+					console.log("profile data", profileData);
+				}
+			}
+		} catch (error) {
+			alert(error);
 		}
 	};
 
