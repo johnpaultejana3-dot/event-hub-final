@@ -1,8 +1,14 @@
 import React from "react";
 import { NavLink } from "react-router";
 import HeaderNavLink from "./HeaderNavLink";
+import supabase from "../utils/supabase";
 //rafce
 const Header = () => {
+	const handleSignout = async () => {
+		const { error } = await supabase.auth.signOut();
+		if (error) alert(error);
+	};
+
 	return (
 		<div className="navbar bg-base-100 shadow-sm">
 			<div className="flex max-w-7xl mx-auto w-full">
@@ -39,7 +45,7 @@ const Header = () => {
 								<a>Settings</a>
 							</li>
 							<li>
-								<a>Logout</a>
+								<button onClick={handleSignout}>Sign Out</button>
 							</li>
 						</ul>
 					</div>
