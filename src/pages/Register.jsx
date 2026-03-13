@@ -83,10 +83,6 @@ const Register = () => {
 							Signup
 						</button>
 					</Card>
-
-					<Card>
-						<h1 className="text-xl font-bold">Fetch Users</h1>
-					</Card>
 				</div>
 			</Main>
 			<Footer />
