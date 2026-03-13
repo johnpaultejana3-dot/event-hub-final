@@ -18,6 +18,7 @@ const Header = () => {
 				<div className="flex-none">
 					<HeaderNavLink to="/" linkText="Home" />
 					<HeaderNavLink to="/register" linkText="Register" />
+					<HeaderNavLink to="/signin" linkText="Sign In" />
 					<div className="dropdown dropdown-end">
 						<div
 							tabIndex={0}
