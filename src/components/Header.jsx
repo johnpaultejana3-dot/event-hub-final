@@ -2,12 +2,8 @@ import React from "react";
 import { NavLink } from "react-router";
 import HeaderNavLink from "./HeaderNavLink";
 import supabase from "../utils/supabase";
-import { useContext } from "react";
-import { SessionContext } from "../context/SessionContext";
 //rafce
 const Header = () => {
-	const { session, profile } = useContext(SessionContext);
-
 	const handleSignout = async () => {
 		const { error } = await supabase.auth.signOut();
 		if (error) alert(error);
@@ -21,7 +17,7 @@ const Header = () => {
 				</div>
 				<div className="flex-none">
 					<HeaderNavLink to="/" linkText="Home" />
-					{!session && <HeaderNavLink to="/register" linkText="Register" />}
+					<HeaderNavLink to="/register" linkText="Register" />
 					<div className="dropdown dropdown-end">
 						<div
 							tabIndex={0}
