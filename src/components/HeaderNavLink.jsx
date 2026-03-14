@@ -5,8 +5,8 @@ const HeaderNavLink = ({ to, linkText }) => {
 		<NavLink
 			className={({ isActive }) =>
 				isActive
-					? "text-green-700 mr-4 font-bold"
-					: "text-black mr-4 font-bold"
+					? "text-green-700 mr-4 font-bold link"
+					: "text-black mr-4 font-bold link"
 			}
 			to={to}
 		>
