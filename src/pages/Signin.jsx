@@ -7,8 +7,13 @@ import Card from "../components/Card";
 import Input from "../components/Input";
 import { useState } from "react";
 import supabase from "../utils/supabase";
+import { SessionContext } from "../context/SessionContext";
+import { useContext } from "react";
+import { useNavigate } from "react-router";
 
 const SignIn = () => {
+	const navigate = useNavigate();
+	const { session } = useContext(SessionContext);
 	const [formData, setFormData] = useState({
 		email: "",
 		password: "",
@@ -35,16 +40,21 @@ const SignIn = () => {
 		}
 	};
 
-	const [session, setSession] = useState(null);
-
 	useEffect(() => {
-		const { data } = supabase.auth.onAuthStateChange((event, session) => {
-			setSession(session);
-		});
-
-		// call unsubscribe to remove the callback
-		return () => data.subscription.unsubscribe();
-	}, []);
+		if (session) {
+			supabase
+				.from("profiles")
+				.select()
+				.eq("id", session.user.id)
+				.single()
+				.then(({ data, error }) => {
+					if (error) alert(error);
+					if (data?.role === "admin") {
+						navigate("/manage-events");
+					}
+				});
+		}
+	}, [session, navigate]);
 
 	return (
 		<PageWrapper>

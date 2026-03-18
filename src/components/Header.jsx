@@ -6,7 +6,7 @@ import { SessionContext } from "../context/SessionContext";
 import { useContext } from "react";
 
 const Header = () => {
-	const session = useContext(SessionContext);
+	const { session, profile } = useContext(SessionContext);
 	const handleSignout = async () => {
 		const { error } = await supabase.auth.signOut();
 		if (error) alert(error);
@@ -24,6 +24,9 @@ const Header = () => {
 				</div>
 				<div className="flex-none">
 					<HeaderNavLink to="/" linkText="Home" />
+					{profile?.role === "admin" && (
+						<HeaderNavLink to="/manage-events" linkText="Manage Events" />
+					)}
 					{!session && (
 						<>
 							<HeaderNavLink to="/register" linkText="Register" />
