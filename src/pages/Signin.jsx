@@ -10,6 +10,7 @@ import supabase from "../utils/supabase";
 import { SessionContext } from "../context/SessionContext";
 import { useContext } from "react";
 import { useNavigate } from "react-router";
+import MainLayout from "../layouts/MainLayout";
 
 const SignIn = () => {
 	const navigate = useNavigate();
@@ -57,44 +58,40 @@ const SignIn = () => {
 	}, [session, navigate]);
 
 	return (
-		<PageWrapper>
-			<Header />
-			<Main className="flex justify-center">
-				<div className="flex items-center">
-					{!session ? (
-						<Card>
-							<h1 className="text-xl font-bold">Sign Up</h1>
-							<Input
-								label="Email"
-								name="email"
-								type="text"
-								placeholder="Enter your Email"
-								className="w-full"
-								onChange={handleInputChange}
-							/>
-							<Input
-								label="Password"
-								name="password"
-								type="password"
-								placeholder="Enter your Password"
-								className="w-full mb-5"
-								onChange={handleInputChange}
-							/>
+		<MainLayout>
+			<div className="flex items-center">
+				{!session ? (
+					<Card>
+						<h1 className="text-xl font-bold">Sign Up</h1>
+						<Input
+							label="Email"
+							name="email"
+							type="text"
+							placeholder="Enter your Email"
+							className="w-full"
+							onChange={handleInputChange}
+						/>
+						<Input
+							label="Password"
+							name="password"
+							type="password"
+							placeholder="Enter your Password"
+							className="w-full mb-5"
+							onChange={handleInputChange}
+						/>
 
-							<button
-								className="btn btn-primary rounded-full"
-								onClick={handleSubmit}
-							>
-								Signup
-							</button>
-						</Card>
-					) : (
-						<Card>You are already signed in</Card>
-					)}
-				</div>
-			</Main>
-			<Footer />
-		</PageWrapper>
+						<button
+							className="btn btn-primary rounded-full"
+							onClick={handleSubmit}
+						>
+							Signup
+						</button>
+					</Card>
+				) : (
+					<Card>You are already signed in</Card>
+				)}
+			</div>
+		</MainLayout>
 	);
 };
 

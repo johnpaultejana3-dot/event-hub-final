@@ -7,6 +7,7 @@ import Card from "../components/Card";
 import Input from "../components/Input";
 import { useState } from "react";
 import supabase from "../utils/supabase";
+import MainLayout from "../layouts/MainLayout";
 
 const Register = () => {
 	const [formData, setFormData] = useState({
@@ -66,61 +67,57 @@ const Register = () => {
 	}, []);
 
 	return (
-		<PageWrapper>
-			<Header />
-			<Main className="flex justify-center">
-				<div className="flex items-center">
-					{!session ? (
-						<Card>
-							<h1 className="text-xl font-bold">Sign Up</h1>
-							<Input
-								label="Firstname"
-								name="firstname"
-								type="text"
-								placeholder="Enter your name"
-								className="w-full"
-								onChange={handleInputChange}
-							/>
+		<MainLayout>
+			<div className="flex items-center">
+				{!session ? (
+					<Card>
+						<h1 className="text-xl font-bold">Sign Up</h1>
+						<Input
+							label="Firstname"
+							name="firstname"
+							type="text"
+							placeholder="Enter your name"
+							className="w-full"
+							onChange={handleInputChange}
+						/>
 
-							<Input
-								label="Lastname"
-								name="lastname"
-								type="text"
-								placeholder="Enter your lastname"
-								className="w-full"
-								onChange={handleInputChange}
-							/>
-							<Input
-								label="Email"
-								name="email"
-								type="text"
-								placeholder="Enter your Email"
-								className="w-full"
-								onChange={handleInputChange}
-							/>
-							<Input
-								label="Password"
-								name="password"
-								type="password"
-								placeholder="Enter your Password"
-								className="w-full mb-5"
-								onChange={handleInputChange}
-							/>
+						<Input
+							label="Lastname"
+							name="lastname"
+							type="text"
+							placeholder="Enter your lastname"
+							className="w-full"
+							onChange={handleInputChange}
+						/>
+						<Input
+							label="Email"
+							name="email"
+							type="text"
+							placeholder="Enter your Email"
+							className="w-full"
+							onChange={handleInputChange}
+						/>
+						<Input
+							label="Password"
+							name="password"
+							type="password"
+							placeholder="Enter your Password"
+							className="w-full mb-5"
+							onChange={handleInputChange}
+						/>
 
-							<button
-								className="btn btn-primary rounded-full"
-								onClick={handleSubmit}
-							>
-								Signup
-							</button>
-						</Card>
-					) : (
-						<Card>You are already signed in</Card>
-					)}
-				</div>
-			</Main>
-			<Footer />
-		</PageWrapper>
+						<button
+							className="btn btn-primary rounded-full"
+							onClick={handleSubmit}
+						>
+							Signup
+						</button>
+					</Card>
+				) : (
+					<Card>You are already signed in</Card>
+				)}
+			</div>
+		</MainLayout>
 	);
 };
 

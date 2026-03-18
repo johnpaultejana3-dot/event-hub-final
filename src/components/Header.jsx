@@ -20,7 +20,10 @@ const Header = () => {
 		<div className="navbar bg-base-100 shadow-sm">
 			<div className="flex max-w-7xl mx-auto w-full">
 				<div className="flex-1">
-					<a className="btn btn-ghost text-xl px-0">EventHub</a>
+					<a className="btn btn-ghost text-xl px-0 font-bold">
+						<span className="text-primary">Event</span>
+						<span className="text-secondary">Hub</span>
+					</a>
 				</div>
 				<div className="flex-none">
 					<HeaderNavLink to="/" linkText="Home" />
